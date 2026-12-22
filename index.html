@@ -1377,7 +1377,12 @@
       window.addEventListener('resize', () => { if (!$('section-progress').classList.contains('hidden')) renderWeightChart(); });
     });
 
-    function checkDayChange() { if (todayKey() !== renderedDay) renderAll(); }
+    function checkDayChange() {
+      if (todayKey() === renderedDay) return;
+      // 体重の欄に昨日の値が残ると、今日も記録済みに見えるので入れ直す（入力中の身体情報の欄には触らない）
+      $('quickWeightInput').value = state.data.weights[todayKey()] ?? '';
+      renderAll();
+    }
 
     function renderAll() {
       renderedDay = todayKey();
